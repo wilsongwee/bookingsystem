@@ -330,7 +330,7 @@
     const wrap = grid.parentElement;
     const keepScroll = wrap.scrollLeft; // clearing the table would reset it
     grid.innerHTML = "";
-    grid.style.minWidth = `${210 + SLOTS.length * 118}px`;
+    grid.style.minWidth = `${250 + SLOTS.length * 124}px`;
     const head = grid.insertRow();
     head.className = "head";
     head.innerHTML = `<th class="room">Room</th>` + SLOTS.map((s) => `<th>${s.label}</th>`).join("");

@@ -141,12 +141,12 @@ main { padding: 20px 16px 48px; }
 .sw.past { background: repeating-linear-gradient(45deg, var(--taken), var(--taken) 3px, var(--surface) 3px, var(--surface) 6px); border: 1px solid var(--line); }
 
 .grid-wrap { overflow-x: auto; }
-.grid { border-collapse: separate; border-spacing: 0; width: 100%; }
+.grid { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; }
 .grid th, .grid td { padding: 6px; border-bottom: 1px solid var(--line); }
 .grid tr:last-child td, .grid tr:last-child th { border-bottom: 0; }
 .grid thead th, .grid tr.head th { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; white-space: nowrap; padding: 10px 6px; background: var(--surface-2); }
 .grid tr.head th.room { text-align: left; }
-.grid th.room { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; min-width: 190px; padding-left: 16px; }
+.grid th.room { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; width: 250px; padding-left: 16px; }
 .room-cell { display: flex; gap: 10px; align-items: center; }
 .room-cell .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--tc-soft); color: var(--tc-ink); font-size: 16px; flex: none; }
 .room-cell strong { display: block; font-size: 14px; }
@@ -164,7 +164,7 @@ main { padding: 20px 16px 48px; }
 .slot.taken { background: var(--taken); color: var(--text); cursor: default; justify-content: flex-start; text-align: left; }
 .slot.taken .who { min-width: 0; line-height: 1.2; }
 .slot.taken .who span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.slot.taken .who small { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 11px; font-weight: 500; }
+.slot.taken .who small { white-space: nowrap; display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 11px; font-weight: 500; }
 .slot.past { background: repeating-linear-gradient(45deg, var(--taken), var(--taken) 4px, transparent 4px, transparent 9px); color: var(--muted); cursor: default; opacity: .7; }
 .slot.blocked { background: var(--surface-2); color: var(--muted); border: 1.5px dashed var(--line); }
 
@@ -218,6 +218,11 @@ body.busy, body.busy .slot { cursor: progress; }
   .type-cards { grid-template-columns: 1fr 1fr; }
   .type-card { padding: 10px; gap: 10px; }
   .type-card .ic { width: 36px; height: 36px; font-size: 17px; }
+  .grid th.room { width: 140px; padding-left: 10px; }
+  .room-cell .ic { display: none; }
+  .room-cell strong { font-size: 13px; }
+  .room-cell small { font-size: 11px; }
+  .room-cell small .i { display: none; }
   .profile { width: 100%; }
   .day { width: 80px; }
 }
@@ -704,7 +709,7 @@ window.BOOKING_CONFIG = {
     const wrap = grid.parentElement;
     const keepScroll = wrap.scrollLeft; // clearing the table would reset it
     grid.innerHTML = "";
-    grid.style.minWidth = `${210 + SLOTS.length * 118}px`;
+    grid.style.minWidth = `${250 + SLOTS.length * 124}px`;
     const head = grid.insertRow();
     head.className = "head";
     head.innerHTML = `<th class="room">Room</th>` + SLOTS.map((s) => `<th>${s.label}</th>`).join("");
