@@ -75,8 +75,9 @@ function book_(b) {
   if (!/^[^@\s]+@[^@\s]+$/.test(email)) throw new Error('Invalid email.');
 
   var tz = Session.getScriptTimeZone();
-  var endsAt = Utilities.parseDate(date + ' ' + pad_(end) + ':00', tz, 'yyyy-MM-dd HH:mm');
-  if (endsAt.getTime() <= Date.now()) throw new Error('That slot has already passed.');
+  // Midnight plus hours, so a block ending at 24:00 ends at the next midnight.
+  var dayStart = Utilities.parseDate(date + ' 00:00', tz, 'yyyy-MM-dd HH:mm');
+  if (dayStart.getTime() + end * 3600000 <= Date.now()) throw new Error('That slot has already passed.');
 
   var active = readAll_().filter(function (x) { return x.status === 'active' && x.date === date; });
   if (active.some(function (x) { return x.roomId === roomId && x.start === start; }))
@@ -168,7 +169,6 @@ function asText_(v) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
-function pad_(n) { return (n < 10 ? '0' : '') + n; }
 
 function withLock_(fn) {
   var lock = LockService.getScriptLock();

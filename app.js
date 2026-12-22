@@ -283,7 +283,9 @@
           user ? `You've used ${hoursUsed(user.email, selectedDay)}h on this day` : `Book up to ${C.bookingWindowDays} days ahead`)
       : rule("calendar", `Book up to ${C.bookingWindowDays} days ahead`, "As many blocks as you need, one room at a time");
     el("rules").innerHTML =
-      rule("clock", `${C.blockHours}-hour blocks`, `${pad(C.openHour)}:00 – ${pad(C.closeHour)}:00 on ${C.allowWeekends ? "all days" : "weekdays"}`) +
+      rule("clock", `${C.blockHours}-hour blocks`,
+        (C.openHour === 0 && C.closeHour === 24 ? "Round the clock" : `${pad(C.openHour)}:00 – ${pad(C.closeHour)}:00`) +
+        ` on ${C.allowWeekends ? "all days" : "weekdays"}`) +
       limit +
       rule("timer", `${C.noShowReleaseMinutes}-minute no-show rule`, "No one there? Anyone may use the room") +
       rule("phone", "Questions about a booking?", "Call the booker — their number is on the slot");
@@ -325,7 +327,10 @@
       `${typeStyle(selectedType).label} · ${d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}`;
 
     const grid = el("grid");
+    const wrap = grid.parentElement;
+    const keepScroll = wrap.scrollLeft; // clearing the table would reset it
     grid.innerHTML = "";
+    grid.style.minWidth = `${210 + SLOTS.length * 118}px`;
     const head = grid.insertRow();
     head.className = "head";
     head.innerHTML = `<th class="room">Room</th>` + SLOTS.map((s) => `<th>${s.label}</th>`).join("");
@@ -375,6 +380,7 @@
         td.appendChild(btn);
       }
     }
+    wrap.scrollLeft = keepScroll;
   }
 
   function renderMine() {
@@ -468,8 +474,23 @@
     a.click();
   }
 
+  // When a day is first shown, scroll the grid to the current block (today)
+  // or the first block (other days), so 24-hour days open somewhere useful.
+  let scrolledFor = null;
+  function scrollGrid() {
+    if (scrolledFor === selectedDay) return;
+    const wrap = document.querySelector(".grid-wrap");
+    const head = el("grid").rows[0];
+    if (!wrap || !head || !wrap.clientWidth) return;
+    scrolledFor = selectedDay;
+    const i = SLOTS.findIndex((s) => !slotIsPast(selectedDay, s));
+    const cell = head.cells[1 + Math.max(0, i)];
+    wrap.scrollLeft = cell ? cell.offsetLeft - head.cells[0].offsetWidth : 0;
+  }
+
   function render() {
     renderWho(); renderRules(); renderDays(); renderTypes(); renderGrid(); renderMine(); renderUsage();
+    scrollGrid();
   }
 
   // ---- Wiring --------------------------------------------------------------
@@ -490,6 +511,7 @@
     t.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
       document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== "view-" + t.dataset.view));
+      if (t.dataset.view === "book") scrollGrid();
     })
   );
   el("usage-range").addEventListener("change", renderUsage);

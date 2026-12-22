@@ -5,9 +5,10 @@ window.BOOKING_CONFIG = {
   // apps-script/SETUP.md). Leave empty to keep bookings in this browser only.
   sheetsApiUrl: "",
 
-  // Operating hours (24h clock). Slots are generated from open to close.
-  openHour: 8,
-  closeHour: 18,
+  // Operating hours (24h clock). Slots are generated from open to close;
+  // 0 and 24 = round the clock (twelve 2-hour blocks).
+  openHour: 0,
+  closeHour: 24,
 
   // Length of one booking block, in hours.
   blockHours: 2,

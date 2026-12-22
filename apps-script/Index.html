@@ -141,7 +141,7 @@ main { padding: 20px 16px 48px; }
 .sw.past { background: repeating-linear-gradient(45deg, var(--taken), var(--taken) 3px, var(--surface) 3px, var(--surface) 6px); border: 1px solid var(--line); }
 
 .grid-wrap { overflow-x: auto; }
-.grid { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 760px; }
+.grid { border-collapse: separate; border-spacing: 0; width: 100%; }
 .grid th, .grid td { padding: 6px; border-bottom: 1px solid var(--line); }
 .grid tr:last-child td, .grid tr:last-child th { border-bottom: 0; }
 .grid thead th, .grid tr.head th { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; white-space: nowrap; padding: 10px 6px; background: var(--surface-2); }
@@ -152,7 +152,7 @@ main { padding: 20px 16px 48px; }
 .room-cell strong { display: block; font-size: 14px; }
 .room-cell small { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; font-weight: 500; }
 .grid tr.group th { text-align: left; background: var(--surface-2); padding: 8px 16px; }
-.group-label { display: inline-flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tc-ink); }
+.group-label { position: sticky; left: 16px; display: inline-flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tc-ink); }
 .group-label .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
 
 .slot { width: 100%; min-height: 48px; border-radius: 10px; border: 1.5px solid transparent; font-size: 12.5px; font-weight: 600; padding: 6px 8px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background .12s, border-color .12s, transform .12s; }
@@ -315,9 +315,10 @@ window.BOOKING_CONFIG = {
   // apps-script/SETUP.md). Leave empty to keep bookings in this browser only.
   sheetsApiUrl: "",
 
-  // Operating hours (24h clock). Slots are generated from open to close.
-  openHour: 8,
-  closeHour: 18,
+  // Operating hours (24h clock). Slots are generated from open to close;
+  // 0 and 24 = round the clock (twelve 2-hour blocks).
+  openHour: 0,
+  closeHour: 24,
 
   // Length of one booking block, in hours.
   blockHours: 2,
@@ -656,7 +657,9 @@ window.BOOKING_CONFIG = {
           user ? `You've used ${hoursUsed(user.email, selectedDay)}h on this day` : `Book up to ${C.bookingWindowDays} days ahead`)
       : rule("calendar", `Book up to ${C.bookingWindowDays} days ahead`, "As many blocks as you need, one room at a time");
     el("rules").innerHTML =
-      rule("clock", `${C.blockHours}-hour blocks`, `${pad(C.openHour)}:00 – ${pad(C.closeHour)}:00 on ${C.allowWeekends ? "all days" : "weekdays"}`) +
+      rule("clock", `${C.blockHours}-hour blocks`,
+        (C.openHour === 0 && C.closeHour === 24 ? "Round the clock" : `${pad(C.openHour)}:00 – ${pad(C.closeHour)}:00`) +
+        ` on ${C.allowWeekends ? "all days" : "weekdays"}`) +
       limit +
       rule("timer", `${C.noShowReleaseMinutes}-minute no-show rule`, "No one there? Anyone may use the room") +
       rule("phone", "Questions about a booking?", "Call the booker — their number is on the slot");
@@ -698,7 +701,10 @@ window.BOOKING_CONFIG = {
       `${typeStyle(selectedType).label} · ${d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}`;
 
     const grid = el("grid");
+    const wrap = grid.parentElement;
+    const keepScroll = wrap.scrollLeft; // clearing the table would reset it
     grid.innerHTML = "";
+    grid.style.minWidth = `${210 + SLOTS.length * 118}px`;
     const head = grid.insertRow();
     head.className = "head";
     head.innerHTML = `<th class="room">Room</th>` + SLOTS.map((s) => `<th>${s.label}</th>`).join("");
@@ -748,6 +754,7 @@ window.BOOKING_CONFIG = {
         td.appendChild(btn);
       }
     }
+    wrap.scrollLeft = keepScroll;
   }
 
   function renderMine() {
@@ -841,8 +848,23 @@ window.BOOKING_CONFIG = {
     a.click();
   }
 
+  // When a day is first shown, scroll the grid to the current block (today)
+  // or the first block (other days), so 24-hour days open somewhere useful.
+  let scrolledFor = null;
+  function scrollGrid() {
+    if (scrolledFor === selectedDay) return;
+    const wrap = document.querySelector(".grid-wrap");
+    const head = el("grid").rows[0];
+    if (!wrap || !head || !wrap.clientWidth) return;
+    scrolledFor = selectedDay;
+    const i = SLOTS.findIndex((s) => !slotIsPast(selectedDay, s));
+    const cell = head.cells[1 + Math.max(0, i)];
+    wrap.scrollLeft = cell ? cell.offsetLeft - head.cells[0].offsetWidth : 0;
+  }
+
   function render() {
     renderWho(); renderRules(); renderDays(); renderTypes(); renderGrid(); renderMine(); renderUsage();
+    scrollGrid();
   }
 
   // ---- Wiring --------------------------------------------------------------
@@ -863,6 +885,7 @@ window.BOOKING_CONFIG = {
     t.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
       document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== "view-" + t.dataset.view));
+      if (t.dataset.view === "book") scrollGrid();
     })
   );
   el("usage-range").addEventListener("change", renderUsage);

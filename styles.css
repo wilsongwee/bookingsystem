@@ -132,7 +132,7 @@ main { padding: 20px 16px 48px; }
 .sw.past { background: repeating-linear-gradient(45deg, var(--taken), var(--taken) 3px, var(--surface) 3px, var(--surface) 6px); border: 1px solid var(--line); }
 
 .grid-wrap { overflow-x: auto; }
-.grid { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 760px; }
+.grid { border-collapse: separate; border-spacing: 0; width: 100%; }
 .grid th, .grid td { padding: 6px; border-bottom: 1px solid var(--line); }
 .grid tr:last-child td, .grid tr:last-child th { border-bottom: 0; }
 .grid thead th, .grid tr.head th { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; white-space: nowrap; padding: 10px 6px; background: var(--surface-2); }
@@ -143,7 +143,7 @@ main { padding: 20px 16px 48px; }
 .room-cell strong { display: block; font-size: 14px; }
 .room-cell small { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; font-weight: 500; }
 .grid tr.group th { text-align: left; background: var(--surface-2); padding: 8px 16px; }
-.group-label { display: inline-flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tc-ink); }
+.group-label { position: sticky; left: 16px; display: inline-flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tc-ink); }
 .group-label .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
 
 .slot { width: 100%; min-height: 48px; border-radius: 10px; border: 1.5px solid transparent; font-size: 12.5px; font-weight: 600; padding: 6px 8px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background .12s, border-color .12s, transform .12s; }

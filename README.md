@@ -19,7 +19,8 @@ colours are all set in [`config.js`](config.js).
 
 ## Rules (prototype defaults)
 
-- Bookings are in **2-hour blocks**: 08:00–10:00, 10:00–12:00, 12:00–14:00, 14:00–16:00, 16:00–18:00.
+- Bookings are in **2-hour blocks, round the clock**: 00:00–02:00, 02:00–04:00, …, 22:00–24:00
+  (twelve a day). The grid scrolls sideways and opens on the current block.
 - **No daily cap** — book as many blocks as you need, across rooms and days. You
   can't hold two rooms in the same time block.
 - Book up to **7 days ahead**, weekdays only.
