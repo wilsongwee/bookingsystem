@@ -26,7 +26,7 @@ window.BOOKING_CONFIG = {
   bookingWindowDays: 7,
 
   // Allow weekend bookings?
-  allowWeekends: false,
+  allowWeekends: true,
 
   // Room types, in display order. `label` is the heading shown for the group,
   // `icon` one of: presentation, briefcase, monitor, sofa, users;

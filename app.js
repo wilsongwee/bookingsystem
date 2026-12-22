@@ -284,8 +284,9 @@
       : rule("calendar", `Book up to ${C.bookingWindowDays} days ahead`, "As many blocks as you need, one room at a time");
     el("rules").innerHTML =
       rule("clock", `${C.blockHours}-hour blocks`,
-        (C.openHour === 0 && C.closeHour === 24 ? "Round the clock" : `${pad(C.openHour)}:00 – ${pad(C.closeHour)}:00`) +
-        ` on ${C.allowWeekends ? "all days" : "weekdays"}`) +
+        C.openHour === 0 && C.closeHour === 24
+          ? (C.allowWeekends ? "Round the clock, 7 days a week" : "Round the clock on weekdays")
+          : `${pad(C.openHour)}:00 – ${pad(C.closeHour)}:00 on ${C.allowWeekends ? "all days" : "weekdays"}`) +
       limit +
       rule("timer", `${C.noShowReleaseMinutes}-minute no-show rule`, "No one there? Anyone may use the room") +
       rule("phone", "Questions about a booking?", "Call the booker — their number is on the slot");
@@ -447,7 +448,7 @@
     const stat = (k, v, cls = "") => `<div class="card stat ${cls}"><div class="k">${k}</div><div class="v">${v}</div></div>`;
 
     el("usage").innerHTML =
-      `<div class="stats">${stat("Overall utilisation", overall + "%", "hero-stat")}${stat("Bookings", total.used)}${stat("People", people)}${stat("Working days", dayStrs.length)}</div>
+      `<div class="stats">${stat("Overall utilisation", overall + "%", "hero-stat")}${stat("Bookings", total.used)}${stat("People", people)}${stat(C.allowWeekends ? "Days" : "Working days", dayStrs.length)}</div>
        <div class="usage-cols">
          <div class="card usage-card"><h3>By room type</h3>${rows(typeRows)}</div>
          <div class="card usage-card"><h3>By time block</h3>${rows(slotRows)}</div>

@@ -23,7 +23,7 @@ colours are all set in [`config.js`](config.js).
   (twelve a day). The grid scrolls sideways and opens on the current block.
 - **No daily cap** — book as many blocks as you need, across rooms and days. You
   can't hold two rooms in the same time block.
-- Book up to **7 days ahead**, weekdays only.
+- Book up to **7 days ahead**, weekends included.
 - Booking asks for **name, work email and phone number**. Taken slots show the
   booker's name and number, so they are the contact for that booking.
 - **No-show:** if nobody has turned up 15 minutes after the start, anyone may use
