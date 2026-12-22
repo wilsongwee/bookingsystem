@@ -115,9 +115,9 @@ main { padding: 20px 16px 48px; }
 .type-card strong { display: block; font-size: 15px; }
 .type-card span { display: block; font-size: 12.5px; color: var(--muted); }
 .type-card.active { border-color: var(--tc); box-shadow: 0 0 0 3px var(--tc-soft), var(--shadow); }
-.t-relax { --tc: var(--relax); --tc-soft: var(--relax-soft); --tc-ink: var(--relax-ink); }
-.t-pod   { --tc: var(--pod);   --tc-soft: var(--pod-soft);   --tc-ink: var(--pod-ink); }
-.t-disc  { --tc: var(--disc);  --tc-soft: var(--disc-soft);  --tc-ink: var(--disc-ink); }
+.t-purple { --tc: var(--relax); --tc-soft: var(--relax-soft); --tc-ink: var(--relax-ink); }
+.t-amber { --tc: var(--pod);   --tc-soft: var(--pod-soft);   --tc-ink: var(--pod-ink); }
+.t-blue  { --tc: var(--disc);  --tc-soft: var(--disc-soft);  --tc-ink: var(--disc-ink); }
 
 /* ---- Grid ---------------------------------------------------------------- */
 .grid-card { margin-top: 22px; overflow: hidden; }

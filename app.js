@@ -112,7 +112,10 @@
   const days = bookableDays();
   let selectedDay = days.length ? ymd(days[0]) : ymd(new Date());
   let selectedType = "All";
-  const types = ["All", ...new Set(C.rooms.map((r) => r.type))];
+  const types = ["All", ...new Set([...(C.roomTypes || []).map((t) => t.type), ...C.rooms.map((r) => r.type)])]
+    .filter((t) => t === "All" || C.rooms.some((r) => r.type === t));
+  // Rooms grouped by type, in roomTypes order, for the grid.
+  const orderedRooms = types.slice(1).flatMap((t) => C.rooms.filter((r) => r.type === t));
 
   const el = (id) => document.getElementById(id);
   const roomById = (id) => C.rooms.find((r) => r.id === id);
@@ -213,16 +216,21 @@
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
     download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
     chart: '<path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/>',
+    presentation: '<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/>',
+    briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
   };
   const icon = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON_PATHS[name] || ""}</svg>`;
 
-  // Colour and icon per room type; unknown types fall back to the brand style.
-  const TYPE_STYLE = {
-    "Relax Room": { cls: "t-relax", icon: "sofa" },
-    "Mini Workpod": { cls: "t-pod", icon: "monitor" },
-    "Discussion Room": { cls: "t-disc", icon: "users" },
-  };
-  const typeStyle = (t) => TYPE_STYLE[t] || { cls: "", icon: "logo" };
+  // Label, colour and icon per room type (config.roomTypes); unknown types
+  // fall back to the brand style.
+  function typeStyle(t) {
+    const rt = (C.roomTypes || []).find((x) => x.type === t);
+    return rt
+      ? { cls: rt.colour ? `t-${rt.colour}` : "", icon: rt.icon || "logo", label: rt.label || t }
+      : { cls: "", icon: "logo", label: t === "All" ? "All rooms" : t };
+  }
+  const roomMeta = (room) =>
+    [room?.purpose, room?.unit && `#${room.unit}`, room?.capacity && `${room.capacity} pax`].filter(Boolean).join(" · ");
 
   const AVATAR_COLOURS = ["#6366F1", "#8B5CF6", "#EC4899", "#F97316", "#10B981", "#0EA5E9", "#14B8A6", "#EF4444"];
   function avatar(name, small) {
@@ -304,7 +312,7 @@
       const free = freeCount(selectedDay, t);
       const b = document.createElement("button");
       b.className = `type-card ${st.cls}` + (t === selectedType ? " active" : "");
-      b.innerHTML = `<div class="ic">${icon(st.icon)}</div><div><strong>${t === "All" ? "All rooms" : t + "s"}</strong>
+      b.innerHTML = `<div class="ic">${icon(st.icon)}</div><div><strong>${esc(st.label)}</strong>
         <span>${rooms} room${rooms === 1 ? "" : "s"} · ${free} slot${free === 1 ? "" : "s"} free</span></div>`;
       b.onclick = () => { selectedType = t; render(); };
       el("types").appendChild(b);
@@ -314,7 +322,7 @@
   function renderGrid() {
     const d = parseYmd(selectedDay);
     el("grid-title").textContent =
-      `${selectedType === "All" ? "All rooms" : selectedType + "s"} · ${d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}`;
+      `${typeStyle(selectedType).label} · ${d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}`;
 
     const grid = el("grid");
     grid.innerHTML = "";
@@ -324,13 +332,13 @@
 
     const atCap = capReached(selectedDay);
     let lastType = null;
-    for (const room of C.rooms) {
+    for (const room of orderedRooms) {
       if (selectedType !== "All" && room.type !== selectedType) continue;
       const st = typeStyle(room.type);
       if (room.type !== lastType && selectedType === "All") {
         const g = grid.insertRow();
         g.className = `group ${st.cls}`;
-        g.innerHTML = `<th colspan="${SLOTS.length + 1}"><span class="group-label"><i class="dot"></i>${room.type}s</span></th>`;
+        g.innerHTML = `<th colspan="${SLOTS.length + 1}"><span class="group-label"><i class="dot"></i>${esc(st.label)}</span></th>`;
       }
       lastType = room.type;
 
@@ -339,7 +347,7 @@
       const th = document.createElement("th");
       th.className = "room";
       th.innerHTML = `<div class="room-cell"><div class="ic">${icon(st.icon)}</div><div><strong>${esc(room.name)}</strong>
-        <small>${icon("pin")} ${esc(room.location)} · ${room.capacity} pax</small></div></div>`;
+        <small>${icon("pin")} ${esc(roomMeta(room))}</small></div></div>`;
       tr.appendChild(th);
 
       for (const slot of SLOTS) {
@@ -390,7 +398,7 @@
       card.className = `card booking ${st.cls}`;
       card.innerHTML = `<div class="date-tile"><div class="dow">${isToday(d) ? "Today" : dow(d)}</div><div class="num">${d.getDate()}</div><div class="dow">${mon(d)}</div></div>
         <div class="info"><strong>${icon(st.icon)} ${esc(room?.name || b.roomId)}</strong>
-        <span><em>${icon("clock")} ${slotFor(b).label}</em><em>${icon("pin")} ${esc(room?.location || "")}</em></span></div>`;
+        <span><em>${icon("clock")} ${slotFor(b).label}</em><em>${icon("pin")} ${esc(roomMeta(room))}</em></span></div>`;
       const btn = document.createElement("button");
       btn.className = "btn-cancel";
       btn.innerHTML = `${icon("x")} Cancel`;
@@ -415,7 +423,8 @@
       const rooms = C.rooms.filter((r) => r.type === t);
       const capacity = rooms.length * SLOTS.length * dayStrs.length;
       const used = inRange.filter((b) => roomById(b.roomId)?.type === t).length;
-      return { label: t + "s", st: typeStyle(t), used, capacity };
+      const st = typeStyle(t);
+      return { label: esc(st.label), st, used, capacity };
     });
     const slotRows = SLOTS.map((s) => ({
       label: s.label, st: { cls: "", icon: "clock" },

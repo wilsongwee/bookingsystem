@@ -27,24 +27,35 @@ window.BOOKING_CONFIG = {
   // Allow weekend bookings?
   allowWeekends: false,
 
-  // Rooms. `type` drives the filter chips; `capacity` is informational.
+  // Room types, in display order. `label` is the heading shown for the group,
+  // `icon` one of: presentation, briefcase, monitor, sofa, users;
+  // `colour` one of: purple, amber, blue.
+  roomTypes: [
+    { type: "Briefing Room", label: "Briefing Room", icon: "presentation", colour: "purple" },
+    { type: "Office", label: "Offices", icon: "briefcase", colour: "blue" },
+    { type: "Phoenix Perch Pod", label: "Phoenix Perch Pods", icon: "monitor", colour: "amber" },
+  ],
+
+  // Bookable rooms. `purpose` and `unit` are shown under the name.
+  // Changing an `id` detaches existing bookings from that room, so rename
+  // with `name` instead.
   rooms: [
-    { id: "relax-1", name: "Relax Room 1", type: "Relax Room", location: "Lounge", capacity: 6 },
-    { id: "relax-2", name: "Relax Room 2", type: "Relax Room", location: "Lounge", capacity: 6 },
+    { id: "phoenix-nest", name: "Phoenix Nest", type: "Briefing Room", purpose: "Briefing Room", unit: "01-04" },
 
-    { id: "pod-1", name: "Workpod 1", type: "Mini Workpod", location: "WHQ Office", capacity: 1 },
-    { id: "pod-2", name: "Workpod 2", type: "Mini Workpod", location: "WHQ Office", capacity: 1 },
-    { id: "pod-3", name: "Workpod 3", type: "Mini Workpod", location: "WHQ Office", capacity: 1 },
-    { id: "pod-4", name: "Workpod 4", type: "Mini Workpod", location: "WHQ Office", capacity: 1 },
-    { id: "pod-5", name: "Workpod 5", type: "Mini Workpod", location: "WHQ Office", capacity: 1 },
-    { id: "pod-6", name: "Workpod 6", type: "Mini Workpod", location: "WHQ Office", capacity: 1 },
+    { id: "phoenix-den", name: "Phoenix Den", type: "Office", purpose: "Instructor's Office", unit: "01-12" },
+    { id: "spartan", name: "Spartan", type: "Office", purpose: "WC Office", unit: "01-03" },
+    { id: "titan", name: "Titan", type: "Office", purpose: "WSM Office", unit: "01-05" },
+    { id: "atlas", name: "Atlas", type: "Office", purpose: "PC 1 Office", unit: "01-08" },
+    { id: "orion", name: "Orion", type: "Office", purpose: "PC 2 Office", unit: "01-09" },
+    { id: "apex", name: "Apex", type: "Office", purpose: "PC 3 Office", unit: "01-10" },
+    { id: "sentinel", name: "Sentinel", type: "Office", purpose: "PC 4 Office", unit: "01-11" },
 
-    { id: "disc-1", name: "Discussion Room 1", type: "Discussion Room", location: "WHQ", capacity: 6 },
-    { id: "disc-2", name: "Discussion Room 2", type: "Discussion Room", location: "WHQ", capacity: 6 },
-    { id: "disc-3", name: "Discussion Room 3", type: "Discussion Room", location: "WHQ", capacity: 6 },
-    { id: "disc-4", name: "Discussion Room 4", type: "Discussion Room", location: "WHQ", capacity: 6 },
-    { id: "disc-5", name: "Discussion Room 5", type: "Discussion Room", location: "WHQ", capacity: 6 },
-    { id: "disc-6", name: "Discussion Room 6", type: "Discussion Room", location: "WHQ", capacity: 6 },
-    { id: "disc-7", name: "Discussion Room 7", type: "Discussion Room", location: "WHQ", capacity: 6 },
+    { id: "perch-1", name: "Phoenix Perch Pod 1", type: "Phoenix Perch Pod", purpose: "WHQ", unit: "01-03" },
+    { id: "perch-2", name: "Phoenix Perch Pod 2", type: "Phoenix Perch Pod", purpose: "WHQ", unit: "01-03" },
+    { id: "perch-3", name: "Phoenix Perch Pod 3", type: "Phoenix Perch Pod", purpose: "WHQ", unit: "01-03" },
+    { id: "perch-4", name: "Phoenix Perch Pod 4", type: "Phoenix Perch Pod", purpose: "WHQ", unit: "01-03" },
+    { id: "perch-5", name: "Phoenix Perch Pod 5", type: "Phoenix Perch Pod", purpose: "WHQ", unit: "01-03" },
+    { id: "perch-6", name: "Phoenix Perch Pod 6", type: "Phoenix Perch Pod", purpose: "WHQ", unit: "01-03" },
+    { id: "perch-7", name: "Phoenix Perch Pod 7", type: "Phoenix Perch Pod", purpose: "WHQ", unit: "01-03" },
   ],
 };
