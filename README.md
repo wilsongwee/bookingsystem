@@ -2,17 +2,17 @@
 
 Booking system for the functional rooms:
 
-| Type | Room | Purpose | Unit |
+| Group | Room | Purpose | Unit |
 |---|---|---|---|
-| Briefing Room | Phoenix Nest | Briefing Room | #01-04 |
-| Office | Phoenix Den | Instructor's Office | #01-12 |
-| Office | Spartan | WC Office | #01-03A |
-| Office | Titan | WSM Office | #01-05 |
-| Office | Atlas | PC 1 Office | #01-08 |
-| Office | Orion | PC 2 Office | #01-09 |
-| Office | Apex | PC 3 Office | #01-10 |
-| Office | Sentinel | PC 4 Office | #01-11 |
-| Phoenix Perch Pod | Phoenix Perch Pod 1–7 (each booked separately) | WHQ | #01-03 |
+| Phoenix Nest & Den | Phoenix Nest | Instructor's Office | #01-04 |
+| Phoenix Nest & Den | Phoenix Den | Briefing Room | #01-12 |
+| Phoenix Perch | Phoenix Perch Pod 1–7 (each booked separately) | WHQ | #01-03 |
+| Meeting Rooms | Spartan | WC Office | #01-03A |
+| Meeting Rooms | Titan | WSM Office | #01-05 |
+| Meeting Rooms | Atlas | PC 1 Office | #01-08 |
+| Meeting Rooms | Orion | PC 2 Office | #01-09 |
+| Meeting Rooms | Apex | PC 3 Office | #01-10 |
+| Meeting Rooms | Sentinel | PC 4 Office | #01-11 |
 
 15 bookable spaces in total. Rooms, their labels and the type headings, icons and
 colours are all set in [`config.js`](config.js).

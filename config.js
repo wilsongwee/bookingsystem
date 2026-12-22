@@ -32,24 +32,24 @@ window.BOOKING_CONFIG = {
   // `icon` one of: presentation, briefcase, monitor, sofa, users;
   // `colour` one of: purple, amber, blue.
   roomTypes: [
-    { type: "Briefing Room", label: "Briefing Room", icon: "presentation", colour: "purple" },
-    { type: "Office", label: "Offices", icon: "briefcase", colour: "blue" },
-    { type: "Phoenix Perch Pod", label: "Phoenix Perch Pods", icon: "monitor", colour: "amber" },
+    { type: "Phoenix", label: "Phoenix Nest & Den", icon: "presentation", colour: "purple" },
+    { type: "Phoenix Perch Pod", label: "Phoenix Perch", icon: "monitor", colour: "amber" },
+    { type: "Meeting Room", label: "Meeting Rooms", icon: "users", colour: "blue" },
   ],
 
-  // Bookable rooms. `purpose` and `unit` are shown under the name.
-  // Changing an `id` detaches existing bookings from that room, so rename
-  // with `name` instead.
+  // Bookable rooms. `type` is the main-page group; `purpose` and `unit` are
+  // shown under the name. Changing an `id` detaches existing bookings from
+  // that room, so rename with `name` instead.
   rooms: [
-    { id: "phoenix-nest", name: "Phoenix Nest", type: "Briefing Room", purpose: "Briefing Room", unit: "01-04" },
+    { id: "phoenix-nest", name: "Phoenix Nest", type: "Phoenix", purpose: "Instructor's Office", unit: "01-04" },
+    { id: "phoenix-den", name: "Phoenix Den", type: "Phoenix", purpose: "Briefing Room", unit: "01-12" },
 
-    { id: "phoenix-den", name: "Phoenix Den", type: "Office", purpose: "Instructor's Office", unit: "01-12" },
-    { id: "spartan", name: "Spartan", type: "Office", purpose: "WC Office", unit: "01-03A" },
-    { id: "titan", name: "Titan", type: "Office", purpose: "WSM Office", unit: "01-05" },
-    { id: "atlas", name: "Atlas", type: "Office", purpose: "PC 1 Office", unit: "01-08" },
-    { id: "orion", name: "Orion", type: "Office", purpose: "PC 2 Office", unit: "01-09" },
-    { id: "apex", name: "Apex", type: "Office", purpose: "PC 3 Office", unit: "01-10" },
-    { id: "sentinel", name: "Sentinel", type: "Office", purpose: "PC 4 Office", unit: "01-11" },
+    { id: "spartan", name: "Spartan", type: "Meeting Room", purpose: "WC Office", unit: "01-03A" },
+    { id: "titan", name: "Titan", type: "Meeting Room", purpose: "WSM Office", unit: "01-05" },
+    { id: "atlas", name: "Atlas", type: "Meeting Room", purpose: "PC 1 Office", unit: "01-08" },
+    { id: "orion", name: "Orion", type: "Meeting Room", purpose: "PC 2 Office", unit: "01-09" },
+    { id: "apex", name: "Apex", type: "Meeting Room", purpose: "PC 3 Office", unit: "01-10" },
+    { id: "sentinel", name: "Sentinel", type: "Meeting Room", purpose: "PC 4 Office", unit: "01-11" },
 
     { id: "perch-1", name: "Phoenix Perch Pod 1", type: "Phoenix Perch Pod", purpose: "WHQ", unit: "01-03" },
     { id: "perch-2", name: "Phoenix Perch Pod 2", type: "Phoenix Perch Pod", purpose: "WHQ", unit: "01-03" },
