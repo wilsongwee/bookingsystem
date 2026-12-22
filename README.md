@@ -6,7 +6,7 @@ Booking system for the functional rooms:
 |---|---|---|---|
 | Briefing Room | Phoenix Nest | Briefing Room | #01-04 |
 | Office | Phoenix Den | Instructor's Office | #01-12 |
-| Office | Spartan | WC Office | #01-03 |
+| Office | Spartan | WC Office | #01-03A |
 | Office | Titan | WSM Office | #01-05 |
 | Office | Atlas | PC 1 Office | #01-08 |
 | Office | Orion | PC 2 Office | #01-09 |

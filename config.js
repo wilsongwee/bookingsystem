@@ -43,7 +43,7 @@ window.BOOKING_CONFIG = {
     { id: "phoenix-nest", name: "Phoenix Nest", type: "Briefing Room", purpose: "Briefing Room", unit: "01-04" },
 
     { id: "phoenix-den", name: "Phoenix Den", type: "Office", purpose: "Instructor's Office", unit: "01-12" },
-    { id: "spartan", name: "Spartan", type: "Office", purpose: "WC Office", unit: "01-03" },
+    { id: "spartan", name: "Spartan", type: "Office", purpose: "WC Office", unit: "01-03A" },
     { id: "titan", name: "Titan", type: "Office", purpose: "WSM Office", unit: "01-05" },
     { id: "atlas", name: "Atlas", type: "Office", purpose: "PC 1 Office", unit: "01-08" },
     { id: "orion", name: "Orion", type: "Office", purpose: "PC 2 Office", unit: "01-09" },
