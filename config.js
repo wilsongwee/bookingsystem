@@ -41,8 +41,8 @@ window.BOOKING_CONFIG = {
   // shown under the name. Changing an `id` detaches existing bookings from
   // that room, so rename with `name` instead.
   rooms: [
-    { id: "phoenix-nest", name: "Phoenix Nest", type: "Phoenix", purpose: "Instructor's Office", unit: "01-04" },
-    { id: "phoenix-den", name: "Phoenix Den", type: "Phoenix", purpose: "Briefing Room", unit: "01-12" },
+    { id: "phoenix-nest", name: "Phoenix Nest", type: "Phoenix", purpose: "Briefing Room", unit: "01-04" },
+    { id: "phoenix-den", name: "Phoenix Den", type: "Phoenix", purpose: "Instructor's Office", unit: "01-12" },
 
     { id: "spartan", name: "Spartan", type: "Meeting Room", purpose: "WC Office", unit: "01-03A" },
     { id: "titan", name: "Titan", type: "Meeting Room", purpose: "WSM Office", unit: "01-05" },

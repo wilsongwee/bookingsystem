@@ -4,8 +4,8 @@ Booking system for the functional rooms:
 
 | Group | Room | Purpose | Unit |
 |---|---|---|---|
-| Phoenix Nest & Den | Phoenix Nest | Instructor's Office | #01-04 |
-| Phoenix Nest & Den | Phoenix Den | Briefing Room | #01-12 |
+| Phoenix Nest & Den | Phoenix Nest | Briefing Room | #01-04 |
+| Phoenix Nest & Den | Phoenix Den | Instructor's Office | #01-12 |
 | Phoenix Perch | Phoenix Perch Pod 1–7 (each booked separately) | WHQ | #01-03 |
 | Meeting Rooms | Spartan | WC Office | #01-03A |
 | Meeting Rooms | Titan | WSM Office | #01-05 |
