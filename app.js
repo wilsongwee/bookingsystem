@@ -328,13 +328,10 @@
       `${typeStyle(selectedType).label} · ${d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}`;
 
     const grid = el("grid");
-    const wrap = grid.parentElement;
-    const keepScroll = wrap.scrollLeft; // clearing the table would reset it
     grid.innerHTML = "";
-    grid.style.minWidth = `${250 + SLOTS.length * 124}px`;
     const head = grid.insertRow();
     head.className = "head";
-    head.innerHTML = `<th class="room">Room</th>` + SLOTS.map((s) => `<th>${s.label}</th>`).join("");
+    head.innerHTML = `<th class="room">Room</th>` + SLOTS.map((s) => `<th>${pad(s.start)}:00<small>to ${pad(s.end)}:00</small></th>`).join("");
 
     const atCap = capReached(selectedDay);
     let lastType = null;
@@ -353,35 +350,36 @@
       const th = document.createElement("th");
       th.className = "room";
       th.innerHTML = `<div class="room-cell"><div class="ic">${icon(st.icon)}</div><div><strong>${esc(room.name)}</strong>
-        <small>${icon("pin")} ${esc(roomMeta(room))}</small></div></div>`;
+        <small>${icon("pin")} ${esc(roomMeta(room)).replace(/-/g, "\u2011")}</small></div></div>`;
       tr.appendChild(th);
 
       for (const slot of SLOTS) {
         const td = tr.insertCell();
         const btn = document.createElement("button");
         btn.className = "slot";
+        // Time label, shown only in the stacked phone layout (no header row there).
+        const time = `<em class="t">${slot.label}</em>`;
         const b = bookings.find((x) => x.roomId === room.id && x.date === selectedDay && x.start === slot.start);
         if (b && sameUser(b)) {
           btn.classList.add("mine");
-          btn.innerHTML = `<span>${icon("check")} Yours</span><small>Tap to cancel</small>`;
+          btn.innerHTML = `${time}<span>${icon("check")} Yours</span><small>Tap to cancel</small>`;
           btn.onclick = () => cancel(b.id);
         } else if (b) {
           btn.classList.add("taken"); btn.disabled = true;
-          btn.innerHTML = `${avatar(b.name, true)}<span class="who"><span>${esc(b.name)}</span><small>${icon("phone")} ${esc(b.phone || "")}</small></span>`;
+          btn.innerHTML = `${time}<span class="who"><span>${esc(b.name)}</span><small>${icon("phone")} ${esc(b.phone || "")}</small></span>`;
         } else if (slotIsPast(selectedDay, slot)) {
-          btn.classList.add("past"); btn.textContent = "Past"; btn.disabled = true;
+          btn.classList.add("past"); btn.innerHTML = `${time}<span>Past</span>`; btn.disabled = true;
         } else if (atCap) {
-          btn.classList.add("blocked"); btn.textContent = "Limit reached";
+          btn.classList.add("blocked"); btn.innerHTML = `${time}<span>Limit reached</span>`;
           btn.onclick = () => book(room.id, selectedDay, slot);
         } else {
-          btn.classList.add("free"); btn.innerHTML = `${icon("plus")} Book`;
+          btn.classList.add("free"); btn.innerHTML = `${time}<span>${icon("plus")} Book</span>`;
           btn.onclick = () => book(room.id, selectedDay, slot);
         }
         btn.title = `${room.name} · ${slot.label}` + (b ? ` · booked by ${b.name}, ${b.phone || ""}` : "");
         td.appendChild(btn);
       }
     }
-    wrap.scrollLeft = keepScroll;
   }
 
   function renderMine() {
@@ -475,23 +473,8 @@
     a.click();
   }
 
-  // When a day is first shown, scroll the grid to the current block (today)
-  // or the first block (other days), so 24-hour days open somewhere useful.
-  let scrolledFor = null;
-  function scrollGrid() {
-    if (scrolledFor === selectedDay) return;
-    const wrap = document.querySelector(".grid-wrap");
-    const head = el("grid").rows[0];
-    if (!wrap || !head || !wrap.clientWidth) return;
-    scrolledFor = selectedDay;
-    const i = SLOTS.findIndex((s) => !slotIsPast(selectedDay, s));
-    const cell = head.cells[1 + Math.max(0, i)];
-    wrap.scrollLeft = cell ? cell.offsetLeft - head.cells[0].offsetWidth : 0;
-  }
-
   function render() {
     renderWho(); renderRules(); renderDays(); renderTypes(); renderGrid(); renderMine(); renderUsage();
-    scrollGrid();
   }
 
   // ---- Wiring --------------------------------------------------------------
@@ -512,7 +495,6 @@
     t.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
       document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== "view-" + t.dataset.view));
-      if (t.dataset.view === "book") scrollGrid();
     })
   );
   el("usage-range").addEventListener("change", renderUsage);

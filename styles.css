@@ -131,31 +131,36 @@ main { padding: 20px 16px 48px; }
 .sw.taken { background: var(--taken); border: 1px solid var(--line); }
 .sw.past { background: repeating-linear-gradient(45deg, var(--taken), var(--taken) 3px, var(--surface) 3px, var(--surface) 6px); border: 1px solid var(--line); }
 
-.grid-wrap { overflow-x: auto; }
+.grid-wrap { }
 .grid { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; }
-.grid th, .grid td { padding: 6px; border-bottom: 1px solid var(--line); }
+.grid th, .grid td { padding: 4px 3px; border-bottom: 1px solid var(--line); }
 .grid tr:last-child td, .grid tr:last-child th { border-bottom: 0; }
-.grid thead th, .grid tr.head th { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; white-space: nowrap; padding: 10px 6px; background: var(--surface-2); }
-.grid tr.head th.room { text-align: left; }
-.grid th.room { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; width: 250px; padding-left: 16px; }
+.grid thead th, .grid tr.head th { font-size: 13px; font-weight: 800; color: var(--text); text-align: center; white-space: nowrap; padding: 10px 2px; background: var(--surface-2); line-height: 1.2; }
+.grid tr.head th small { display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+.grid tr.head th.room { text-align: left; padding-left: 14px; }
+.grid th.room { background: var(--surface); text-align: left; width: 200px; padding-left: 14px; }
 .room-cell { display: flex; gap: 10px; align-items: center; }
 .room-cell .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--tc-soft); color: var(--tc-ink); font-size: 16px; flex: none; }
 .room-cell strong { display: block; font-size: 14px; }
-.room-cell small { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 12px; font-weight: 500; }
+.room-cell small .i { vertical-align: -2px; margin-right: 2px; }
+.room-cell small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
 .grid tr.group th { text-align: left; background: var(--surface-2); padding: 8px 16px; }
-.group-label { position: sticky; left: 16px; display: inline-flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tc-ink); }
+.group-label { display: inline-flex; gap: 8px; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--tc-ink); }
 .group-label .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tc); }
 
-.slot { width: 100%; min-height: 48px; border-radius: 10px; border: 1.5px solid transparent; font-size: 12.5px; font-weight: 600; padding: 6px 8px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background .12s, border-color .12s, transform .12s; }
+.slot { width: 100%; min-height: 50px; border-radius: 10px; border: 1.5px solid transparent; font-size: 12px; font-weight: 600; padding: 5px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.2; min-width: 0; transition: background .12s, border-color .12s, transform .12s; }
 .slot.free { background: var(--surface); border: 1.5px dashed color-mix(in srgb, var(--brand) 45%, var(--line)); color: var(--brand); }
 .slot.free:hover { background: var(--brand-soft); border-style: solid; border-color: var(--brand); transform: translateY(-1px); }
 .slot.mine { background: var(--grad); color: #fff; box-shadow: 0 4px 12px rgba(79, 70, 229, .3); flex-direction: column; gap: 0; line-height: 1.2; }
-.slot.mine small { font-size: 11px; font-weight: 500; opacity: .85; }
+.slot.mine small { font-size: 10.5px; font-weight: 500; opacity: .85; white-space: nowrap; }
 .slot.mine:hover { filter: brightness(1.08); }
-.slot.taken { background: var(--taken); color: var(--text); cursor: default; justify-content: flex-start; text-align: left; }
-.slot.taken .who { min-width: 0; line-height: 1.2; }
+.slot > span:not(.who) { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+.slot .t { display: none; font-style: normal; font-size: 10.5px; font-weight: 700; opacity: .75; }
+.slot.taken { background: var(--taken); color: var(--text); cursor: default; text-align: center; }
+.slot.taken .who { display: block; min-width: 0; max-width: 100%; line-height: 1.2; }
 .slot.taken .who span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.slot.taken .who small { white-space: nowrap; display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 11px; font-weight: 500; }
+.slot.taken .who small { white-space: nowrap; display: block; color: var(--muted); font-size: 11px; font-weight: 500; }
+.slot.taken .who small .i { display: none; }
 .slot.past { background: repeating-linear-gradient(45deg, var(--taken), var(--taken) 4px, transparent 4px, transparent 9px); color: var(--muted); cursor: default; opacity: .7; }
 .slot.blocked { background: var(--surface-2); color: var(--muted); border: 1.5px dashed var(--line); }
 
@@ -202,6 +207,17 @@ main { padding: 20px 16px 48px; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 body.busy, body.busy .slot { cursor: progress; }
+/* Narrower screens: each room becomes a card with its time blocks wrapped
+   underneath, so the whole day is visible without scrolling sideways. */
+@media (max-width: 960px) {
+  .grid, .grid tbody, .grid tr, .grid th, .grid td { display: block; width: auto; }
+  .grid tr.head { display: none; }
+  .grid tr:not(.head):not(.group) { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 6px; padding: 12px 14px 14px; border-bottom: 1px solid var(--line); }
+  .grid tr:not(.group) th, .grid tr:not(.group) td { border: 0; padding: 0; }
+  .grid th.room { grid-column: 1 / -1; padding: 0 0 4px; }
+  .slot { min-height: 56px; }
+  .slot .t { display: block; }
+}
 @media (max-width: 600px) {
   .brand h1 { font-size: 19px; }
   .rules { display: flex; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
@@ -209,11 +225,6 @@ body.busy, body.busy .slot { cursor: progress; }
   .type-cards { grid-template-columns: 1fr 1fr; }
   .type-card { padding: 10px; gap: 10px; }
   .type-card .ic { width: 36px; height: 36px; font-size: 17px; }
-  .grid th.room { width: 140px; padding-left: 10px; }
-  .room-cell .ic { display: none; }
-  .room-cell strong { font-size: 13px; }
-  .room-cell small { font-size: 11px; }
-  .room-cell small .i { display: none; }
   .profile { width: 100%; }
   .day { width: 80px; }
 }
